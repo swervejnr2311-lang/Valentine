@@ -1,0 +1,235 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💘</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: radial-gradient(circle at top, #1f2933, #0b0f14);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* CARD */
+.card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  padding: 40px;
+  width: 90%;
+  max-width: 430px;
+  text-align: center;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+}
+
+.hidden {
+  display: none;
+}
+
+h1 {
+  font-size: 2.3rem;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-bottom: 25px;
+}
+
+/* BUTTONS */
+button {
+  padding: 14px 30px;
+  font-size: 1rem;
+  border-radius: 40px;
+  border: none;
+  cursor: pointer;
+  margin: 10px;
+  transition: transform 0.15s ease;
+}
+
+button:hover {
+  transform: scale(1.08);
+}
+
+.yes {
+  background: linear-gradient(135deg, #ff4d6d, #ff758f);
+  color: #fff;
+}
+
+.no {
+  background: #e5e7eb;
+  color: #111;
+}
+
+/* 🐟 FISH ANIMATION */
+.fish {
+  width: 240px;
+  margin-bottom: 20px;
+  animation: slamZoom 0.45s ease-out forwards,
+             shake 0.45s ease-in-out 0.45s;
+}
+
+@keyframes slamZoom {
+  0% {
+    transform: scale(0.05);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.5);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.2);
+  }
+}
+
+@keyframes shake {
+  0% { transform: translateX(0) scale(1.2); }
+  25% { transform: translateX(-10px) scale(1.2); }
+  50% { transform: translateX(10px) scale(1.2); }
+  75% { transform: translateX(-8px) scale(1.2); }
+  100% { transform: translateX(0) scale(1.2); }
+}
+
+/* ⚡ GLITCH TEXT */
+.glitch {
+  position: relative;
+  color: #fff;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  width: 100%;
+  opacity: 0.8;
+}
+
+.glitch::before {
+  color: #ff4d6d;
+  animation: glitch 0.4s infinite;
+}
+
+.glitch::after {
+  color: #38bdf8;
+  animation: glitch 0.4s infinite reverse;
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(2px, -2px); }
+  60% { transform: translate(-2px, 1px); }
+  80% { transform: translate(1px, -1px); }
+  100% { transform: translate(0); }
+}
+
+/* 💖 HEARTS */
+.heart {
+  position: fixed;
+  font-size: 24px;
+  animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-100vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- QUESTION -->
+<div class="card" id="question">
+  <h1>Nubu 💖</h1>
+  <p>Will you be my Valentine?</p>
+  <button class="yes" onclick="yes()">YES 💘</button>
+  <button class="no" onclick="no()">NO 💔</button>
+</div>
+
+<!-- NO SCREEN -->
+<div class="card hidden" id="noCard"></div>
+
+<!-- YES SCREEN -->
+<div class="card hidden" id="yesCard">
+  <h1>Nubu ❤️</h1>
+  <p>
+    You mean everything to me.<br><br>
+    I’m so ready for the journey we’re about to embark on together.<br><br>
+    I love you — always and forever. ♾️💖
+  </p>
+</div>
+
+
+<audio id="boom" src="boom.mp3"></audio>
+
+<script>
+function no() {
+  document.getElementById("question").classList.add("hidden");
+
+  const noCard = document.getElementById("noCard");
+  noCard.classList.remove("hidden");
+
+  // play sound
+  const boom = document.getElementById("boom");
+  boom.currentTime = 0;
+  boom.play();
+
+  // force animation by recreating content
+  noCard.innerHTML = `
+  <img src="fish.jpg" class="fish">
+  <h1 class="glitch" data-text="Afar relax ">
+    Afar relax 
+  </h1>
+  
+  <button class="yes" onclick="reset()">Try again 😭</button>
+`;
+}
+
+function reset() {
+  document.getElementById("noCard").classList.add("hidden");
+  document.getElementById("question").classList.remove("hidden");
+}
+
+function yes() {
+  document.getElementById("question").classList.add("hidden");
+  document.getElementById("noCard").classList.add("hidden");
+  document.getElementById("yesCard").classList.remove("hidden");
+
+  // 💖 FULLSCREEN HEARTS
+  for (let i = 0; i < 60; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+  }
+}
+</script>
+
+</body>
+</html>
